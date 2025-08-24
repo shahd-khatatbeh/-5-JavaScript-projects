@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0 text-center">
+                            <i class="bi bi-check-square me-2"></i>Task Manager
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Add Task Form -->
+                        <form id="taskForm" class="mb-4">
+                            <div class="input-group">
+                                <input 
+                                    type="text" 
+                                    id="taskInput" 
+                                    class="form-control" 
+                                    placeholder="Enter a new task..." 
+                                    required
+                                >
+                                <button class="btn btn-success" type="submit">
+                                    <i class="bi bi-plus-lg me-1"></i>Add Task
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Task Statistics -->
+                        <div class="row mb-3">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="fw-bold text-primary" id="totalTasks">0</div>
+                                    <small class="text-muted">Total</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="fw-bold text-success" id="completedTasks">0</div>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <div class="fw-bold text-warning" id="pendingTasks">0</div>
+                                    <small class="text-muted">Pending</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Task List -->
+                        <div id="taskList" class="task-list">
+                            <div id="emptyState" class="text-center text-muted py-4">
+                                <i class="bi bi-clipboard-x display-4 d-block mb-3"></i>
+                                <p>No tasks yet. Add your first task above!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

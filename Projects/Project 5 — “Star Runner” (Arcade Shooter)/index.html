@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Runner - Arcade Shooter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="game-overlay">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 text-center">
+                        <h1 class="game-title mb-4">⭐ Star Runner</h1>
+                        <p class="game-subtitle mb-4">Dodge enemies, collect power-ups, and survive the cosmic battlefield!</p>
+                        <div class="menu-buttons">
+                            <button id="startGameBtn" class="btn btn-primary btn-lg mb-3">
+                                <span>Start Game</span>
+                            </button>
+                            <button id="settingsBtn" class="btn btn-secondary btn-lg mb-3">
+                                <span>Settings</span>
+                            </button>
+                            <div class="high-score-display">
+                                <h5>High Score: <span id="highScoreDisplay">0</span></h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settingsMenu" class="game-overlay d-none">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card settings-card">
+                            <div class="card-header">
+                                <h3 class="text-center mb-0">Game Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="difficultySelect" class="form-label">Difficulty</label>
+                                    <select id="difficultySelect" class="form-select">
+                                        <option value="easy">Easy</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="hard">Hard</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="soundToggle" class="form-label">Sound Effects</label>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="soundToggle" checked>
+                                        <label class="form-check-label" for="soundToggle">Enabled</label>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button id="saveSettingsBtn" class="btn btn-success me-2">Save Settings</button>
+                                    <button id="backToMenuBtn" class="btn btn-secondary">Back to Menu</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game UI -->
+        <div id="gameUI" class="d-none">
+            <div class="game-hud">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-3">
+                            <div class="hud-item">
+                                <strong>Score: <span id="scoreDisplay">0</span></strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="hud-item">
+                                <strong>Lives: <span id="livesDisplay">3</span></strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="hud-item">
+                                <strong>Level: <span id="levelDisplay">0</span></strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="hud-item">
+                                <button id="pauseBtn" class="btn btn-warning btn-sm">Pause</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <div class="controls-info">
+                <p>Use ARROW KEYS to move, SPACEBAR to shoot</p>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="game-overlay d-none">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-4 text-center">
+                        <div class="card pause-card">
+                            <div class="card-body">
+                                <h3 class="mb-4">Game Paused</h3>
+                                <button id="resumeBtn" class="btn btn-primary btn-lg mb-3">Resume</button>
+                                <button id="mainMenuBtn" class="btn btn-secondary btn-lg">Main Menu</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Menu -->
+        <div id="gameOverMenu" class="game-overlay d-none">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 text-center">
+                        <div class="card game-over-card">
+                            <div class="card-body">
+                                <h2 class="text-danger mb-4">Game Over</h2>
+                                <div class="score-summary mb-4">
+                                    <h4>Final Score: <span id="finalScore">0</span></h4>
+                                    <div id="newHighScore" class="d-none">
+                                        <h5 class="text-success">🎉 New High Score! 🎉</h5>
+                                    </div>
+                                </div>
+                                <div class="game-over-buttons">
+                                    <button id="playAgainBtn" class="btn btn-primary btn-lg me-2">Play Again</button>
+                                    <button id="backToMainBtn" class="btn btn-secondary btn-lg">Main Menu</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="game-overlay d-none">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-4 text-center">
+                        <div class="loading-content">
+                            <h3 class="mb-4">Loading...</h3>
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p id="loadingText">Preparing game assets...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Stars -->
+    <div class="stars" id="starField"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

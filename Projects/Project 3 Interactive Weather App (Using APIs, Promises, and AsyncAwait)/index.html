@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-10">
+                <div class="weather-container">
+                    <h1 class="title">
+                        <i class="fas fa-cloud-sun"></i> Weather App
+                    </h1>
+                    
+                    <div class="search-section">
+                        <div class="input-group mb-3">
+                            <input type="text" 
+                                   class="form-control search-box" 
+                                   id="cityInput" 
+                                   placeholder="Enter city name..."
+                                   autocomplete="off">
+                            <button class="btn search-btn" 
+                                    type="button" 
+                                    id="searchBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Fetching weather data...</p>
+                    </div>
+
+                    <div class="error-message" id="errorMessage">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span id="errorText">City not found. Please try again.</span>
+                    </div>
+
+                    <div class="weather-card" id="weatherCard">
+                        <div class="row">
+                            <div class="col-md-6 text-center">
+                                <div class="weather-icon" id="weatherIcon">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <h2 class="temperature" id="temperature">25°C</h2>
+                            </div>
+                            <div class="col-md-6">
+                                <h3 class="city-name" id="cityName">London</h3>
+                                <p class="weather-description" id="weatherDescription">Clear Sky</p>
+                                <div class="weather-details">
+                                    <div class="detail-item">
+                                        <span><i class="fas fa-eye"></i> Visibility</span>
+                                        <span id="visibility">10 km</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span><i class="fas fa-tint"></i> Humidity</span>
+                                        <span id="humidity">65%</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span><i class="fas fa-wind"></i> Wind Speed</span>
+                                        <span id="windSpeed">5 km/h</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span><i class="fas fa-thermometer-half"></i> Feels Like</span>
+                                        <span id="feelsLike">27°C</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

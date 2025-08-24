@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid d-flex justify-content-center align-items-center min-vh-100 bg-dark">
+        <div class="calculator-container">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Simple Calculator</h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Display -->
+                    <div class="mb-3">
+                        <input type="text" id="display" class="form-control form-control-lg text-end" readonly placeholder="0">
+                    </div>
+                    
+                    <!-- Calculator Buttons -->
+                    <div class="row g-2">
+                        <!-- First Row -->
+                        <div class="col-3">
+                            <button class="btn btn-secondary w-100 btn-lg" onclick="clearDisplay()">C</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-secondary w-100 btn-lg" onclick="clearEntry()">CE</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-secondary w-100 btn-lg" onclick="deleteLast()">⌫</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-warning w-100 btn-lg" onclick="appendToDisplay('/')">÷</button>
+                        </div>
+                        
+                        <!-- Second Row -->
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('7')">7</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('8')">8</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('9')">9</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-warning w-100 btn-lg" onclick="appendToDisplay('*')">×</button>
+                        </div>
+                        
+                        <!-- Third Row -->
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('4')">4</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('5')">5</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('6')">6</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-warning w-100 btn-lg" onclick="appendToDisplay('-')">−</button>
+                        </div>
+                        
+                        <!-- Fourth Row -->
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('1')">1</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('2')">2</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('3')">3</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-warning w-100 btn-lg" onclick="appendToDisplay('+')">+</button>
+                        </div>
+                        
+                        <!-- Fifth Row -->
+                        <div class="col-6">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('0')">0</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-light w-100 btn-lg" onclick="appendToDisplay('.')">.</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="btn btn-success w-100 btn-lg" onclick="calculate()">=</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
